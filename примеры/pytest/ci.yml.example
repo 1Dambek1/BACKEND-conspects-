@@ -1,0 +1,48 @@
+# Шаблон для .github/workflows/tests.yml в корне этого репозитория.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13"]
+    defaults:
+      run:
+        working-directory: примеры/pytest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: |
+            примеры/pytest/requirements.txt
+            примеры/pytest/requirements-dev.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Run tests
+        run: >-
+          python -m pytest -q --cov=app --cov-branch
+          --cov-report=term-missing --cov-report=xml:reports/coverage.xml
+          --cov-fail-under=90 --junitxml=reports/junit.xml
+      - name: Save reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports-${{ matrix.python }}
+          path: примеры/pytest/reports/
+          retention-days: 7
+          if-no-files-found: warn

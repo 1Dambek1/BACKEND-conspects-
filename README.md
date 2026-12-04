@@ -17,6 +17,8 @@
 - [Alembic — миграции базы данных](<Alembic — миграции базы данных.md>) — создание таблицы, добавление столбца и откат изменения.
 - [SQLAlchemy — связи и загрузка](<SQLAlchemy — связи и загрузка.md>) — `relationship()`, модель-связка и загрузка связанных данных через `selectinload()`.
 - [Git и GitHub — основы](<Git и GitHub — основы.md>) — репозитории, коммиты, ветки и основные команды.
+- [Pytest — тестирование Python и FastAPI](<Pytest — тестирование Python и FastAPI.md>) — assert, фикстуры, параметры, ошибки, тесты API, асинхронный клиент и покрытие.
+- [CI/CD — проверки и выкладка backend](<CI CD — проверки и выкладка backend.md>) — GitHub Actions, автоматический запуск тестов, Docker-образы, выпуск на сервер и откат.
 - [Асинхронность и многопоточность — основы](<Асинхронность и многопоточность — основы.md>) — `asyncio`, потоки и примеры на задачах ресторана.
 - [Asyncio — задачи, лимиты и очереди](<Asyncio — задачи, лимиты и очереди.md>) — `gather`, `as_completed`, `Semaphore`, `wait_for`, `Lock` и `Queue`.
 - [Celery и Redis — фоновые задачи](<Celery и Redis — фоновые задачи.md>) — очередь, worker, result backend, задачи с прогрессом и связь с FastAPI.
@@ -29,5 +31,6 @@
 ## Примеры
 
 - [Backend с Docker Compose](<примеры/docker-compose/>) — Dockerfile, compose.yaml и Python-код для запуска пяти сервисов.
+- [Тесты FastAPI и шаблон CI](<примеры/pytest/>) — учебный API пицц, pytest, отчёты покрытия, Dockerfile и пример GitHub Actions.
 
 Новые темы будут добавляться отдельными файлами.
