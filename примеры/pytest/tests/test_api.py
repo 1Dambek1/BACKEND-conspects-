@@ -34,7 +34,9 @@ def test_order_for_missing_pizza(client):
 
 @pytest.mark.parametrize("quantity", [0, -1, 21, "много"])
 def test_invalid_order_quantity(client, quantity):
-    response = client.post("/orders/preview", json={"pizza_id": 1, "quantity": quantity})
+    response = client.post(
+        "/orders/preview", json={"pizza_id": 1, "quantity": quantity}
+    )
     assert response.status_code == 422
     assert any(error["loc"][-1] == "quantity" for error in response.json()["detail"])
 
