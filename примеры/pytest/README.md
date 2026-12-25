@@ -45,3 +45,20 @@ python -m venv .venv
 Swagger откроется по адресу `http://127.0.0.1:8000/docs`.
 
 В [Dockerfile](Dockerfile) описана сборка того же API. В [compose.prod.yaml](compose.prod.yaml) — запуск готового образа с проверкой `/health`; имя образа берётся из `APP_IMAGE`. Примеры сборки, публикации и обновления есть в конспекте CI/CD. PostgreSQL, миграции и Celery этот учебный API не использует.
+
+## Нагрузочное тестирование с Locust
+
+Открой два терминала в этой папке. В первом установи [зависимости для нагрузки](requirements-load.txt) в созданное выше окружение и запусти один процесс Uvicorn. Если сервер с `--reload` уже работает на порту 8000, сначала останови его через `Ctrl+C`.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-load.txt
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1 --no-access-log
+```
+
+Во втором терминале запусти [сценарий](locustfile.py) на 30 секунд.
+
+```powershell
+.\.venv\Scripts\python.exe -m locust -f locustfile.py --headless -u 10 -r 2 -t 30s --stop-timeout 5 --csv reports/pizza --html reports/pizza.html
+```
+
+Открой `reports/pizza.html` в браузере. В [конспекте по нагрузочному тестированию](<../../Нагрузочное тестирование FastAPI.md>) разобраны параметры запуска, результаты по каждому маршруту и причины замедления.
