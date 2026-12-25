@@ -1,0 +1,31 @@
+name: pizza-services
+
+services:
+  menu:
+    build:
+      context: .
+      args:
+        SERVICE: menu
+    environment:
+      UVICORN_ROOT_PATH: /menu
+
+  orders:
+    build:
+      context: .
+      args:
+        SERVICE: orders
+    environment:
+      UVICORN_ROOT_PATH: /orders
+      MENU_URL: http://menu:8000
+
+  nginx:
+    image: nginx:stable-alpine
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      menu:
+        condition: service_healthy
+      orders:
+        condition: service_healthy
